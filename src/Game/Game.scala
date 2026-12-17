@@ -9,5 +9,6 @@ object Game extends App {
   val newGrid: Grid = new Grid(8, 8)
 
   println(newGrid.showGridOnConsole())
+  println(newGrid.showStudents())
 
 }

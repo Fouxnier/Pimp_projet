@@ -1,4 +1,5 @@
 package Grid
+import Person._
 
 class Case(x: Int, y: Int) {
 
@@ -6,7 +7,7 @@ class Case(x: Int, y: Int) {
 
   var sprite: Char = '*'
 
-
+  var student: Option[Student] = None
 
 
 
@@ -19,20 +20,32 @@ class Case(x: Int, y: Int) {
 
   }
 
-  def changeOccupation(): Unit ={
-
-    occuped = !occuped
-    sprite = '?'
-
-  }
-
-  private var studentPresented: Boolean = false
-  private var playerPresented: Boolean = false
-
   def canPlayerGo(): Boolean = {
 
     return !occuped
 
   }
+
+  def setOccupation(isStudent: Boolean = true): Unit ={
+
+    occuped = true
+    if(isStudent){
+      student = Some(new Student())
+      sprite = 's'
+    }
+    else{
+      sprite = 'p'
+    }
+
+
+  }
+
+  //Gestion Student
+  def getStudent(): Option[Student] = { //Pourra servir a savoir si c'est un etudiant ou le prof
+
+    return student
+
+  }
+
 
 }

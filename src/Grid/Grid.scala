@@ -1,8 +1,17 @@
 package Grid
+import Person._
 
 class Grid(line: Int, column: Int) {
 
-  val grid: Array[Array[Case]] = Array.ofDim(line, column)
+
+  //Constructeurs
+  def this() = {
+    this(8, 8)
+
+  }
+
+  //construire la grid
+  private val grid: Array[Array[Case]] = Array.ofDim(line, column)
 
   for(l: Int <- 0 until grid.length){
 
@@ -15,19 +24,26 @@ class Grid(line: Int, column: Int) {
   }
 
 
-  placeStudent()
 
-  def placeStudent(): Unit = {
+  //Construire les Etudiants
+  private val nbrOfStudent: Int = placeStudent()
+
+  private val students: Array[Student] = getStudents()
+
+  private def placeStudent(): Int = {
+
+    var nbrOfStudent: Int = 0
 
     for(l: Int <- 0 until grid.length){
 
       for(h: Int <- 0 until grid(l).length){
 
-        if(l > 1 && h > 1 && l < grid.length -1 && h < grid(0).length -1){
+        if(l > 0 && h > 0 && l < grid.length -1 && h < grid(0).length -1){
 
           if(l%3 == 0 && h%3 == 0){ // avoir 2 espace qui sépare les etudiants
 
-            grid(l)(h).changeOccupation()
+            grid(l)(h).setOccupation()
+            nbrOfStudent += 1
 
           }
 
@@ -37,33 +53,95 @@ class Grid(line: Int, column: Int) {
 
     }
 
+    return nbrOfStudent
+
+  }
+
+  private def getStudents(): Array[Student] = {
+
+    val stud: Array[Student] = Array.ofDim(nbrOfStudent)
+    var currentNbr: Int = nbrOfStudent
+
+    for(l: Int <- 0 until grid.length){
+
+      for(h: Int <- 0 until grid(l).length){
+
+        val currentStud: Option[Student] = grid(l)(h).getStudent()
+
+        if(currentStud.isDefined){
+
+          stud(stud.length - currentNbr) = currentStud.get
+          currentNbr -= 1
+
+        }
+
+      }
+
+    }
+
+    return stud
+
+  }
+
+  placeProf()
+
+  def placeProf(): Unit = {
+
+    if(!grid(0)(0).getOccupation()){
+      println("ERROR impossible de placer le prof")
+    }
+
+    grid(0)(0).setOccupation(false)
+
   }
 
 
-  //PLUS TARD
-/*
 
-  def CheckAroundACase(currentCase: Case, rayon: Int): Array[Case] = {
+  //Fonction utile
+  def getAroundACase(currentCase: Case, rayon: Int = 1): Array[Case] = {
 
-    val aroundCase: Array[Case] = Array.ofDim(rayon*2 + 1)
+    val aroundCase: Array[Case] = Array.ofDim(rayon*8)
+    var nbr: Int = 0
 
-    for(i: Int <- -rayon to rayon ){
+    for(i: Int <- -rayon to rayon){
 
       for(j: Int <- -rayon to rayon){
 
+
+        val newCase: Case = grid(currentCase.position(0) +i)(currentCase.position(1) + j)
+
+        if(newCase != currentCase){
+          aroundCase(nbr) = newCase
+          nbr += 1
+        }
 
 
       }
 
     }
 
-    return Array.empty
+    return aroundCase
 
   }
 
 
- */
 
+
+  //Debug
+  def showStudents(): String = {
+
+    var text: String = ""
+
+
+    for(s: Student <- students){
+
+      text += (students.indexOf(s)+ 1) +  ". " + s.name + "\n"
+
+    }
+
+    return text
+
+  }
 
   def showGridOnConsole(): String = {
 
