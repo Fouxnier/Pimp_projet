@@ -28,7 +28,7 @@ class Grid(line: Int, column: Int) {
   //Construire les Etudiants
   private val nbrOfStudent: Int = placeStudent()
 
-  private val students: Array[Student] = getStudents()
+  private val students: Array[Student] = getListOfStudents()
 
   private def placeStudent(): Int = {
 
@@ -57,7 +57,7 @@ class Grid(line: Int, column: Int) {
 
   }
 
-  private def getStudents(): Array[Student] = {
+  private def getListOfStudents(): Array[Student] = {
 
     val stud: Array[Student] = Array.ofDim(nbrOfStudent)
     var currentNbr: Int = nbrOfStudent
@@ -83,15 +83,28 @@ class Grid(line: Int, column: Int) {
 
   }
 
-  placeProf()
 
-  def placeProf(): Unit = {
+  //Construire les profs
+  private val prof: Prof = placeProf()
+
+
+  def placeProf(): Prof = {
 
     if(!grid(0)(0).getOccupation()){
       println("ERROR impossible de placer le prof")
     }
 
     grid(0)(0).setOccupation(false)
+
+    val hasProf: Option[Prof] = grid(0)(0).getProf()
+
+    if(hasProf.isEmpty){
+
+      println("ERROR IL N'Y A PAS DE PROF DANS LA CASE")
+
+    }
+
+    return hasProf.get
 
   }
 

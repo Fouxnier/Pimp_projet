@@ -3,11 +3,25 @@ import Person._
 
 class Case(x: Int, y: Int) {
 
-  val position: Array[Int] = Array(x, y)
+  private val position: Array[Int] = Array(x, y)
 
-  var sprite: Char = '*'
+  private var sprite: Char = '*'
 
-  var student: Option[Student] = None
+  private var student: Option[Student] = None
+
+  def getStudent(): Option[Student] = { //Pourra servir a savoir si c'est un etudiant ou le prof
+
+    return student
+
+  }
+
+  private var prof: Option[Prof] = None
+
+  def getProf(): Option[Prof] = {
+
+    return prof
+
+  }
 
 
 
@@ -20,7 +34,7 @@ class Case(x: Int, y: Int) {
 
   }
 
-  def canPlayerGo(): Boolean = {
+  def canProfGo(): Boolean = {
 
     return !occuped
 
@@ -30,22 +44,18 @@ class Case(x: Int, y: Int) {
 
     occuped = true
     if(isStudent){
-      student = Some(new Student())
+      student = Some(new Student(position(0), position(1)))
       sprite = 's'
     }
     else{
       sprite = 'p'
+      prof = Some(new Prof(position(0), position(1)))
     }
 
 
   }
 
-  //Gestion Student
-  def getStudent(): Option[Student] = { //Pourra servir a savoir si c'est un etudiant ou le prof
 
-    return student
-
-  }
 
 
 }
