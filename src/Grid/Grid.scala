@@ -88,9 +88,9 @@ class Grid(line: Int, column: Int) {
   private val prof: Prof = placeProf()
 
 
-  def placeProf(): Prof = {
+  private def placeProf(): Prof = {
 
-    if(!grid(0)(0).getOccupation()){
+    if(grid(0)(0).getOccupation()){
       println("ERROR impossible de placer le prof")
     }
 
@@ -116,12 +116,15 @@ class Grid(line: Int, column: Int) {
     val aroundCase: Array[Case] = Array.ofDim(rayon*8)
     var nbr: Int = 0
 
+    val currentPosition: Array[Int] = currentCase.getPosition()
+
     for(i: Int <- -rayon to rayon){
 
       for(j: Int <- -rayon to rayon){
 
 
-        val newCase: Case = grid(currentCase.position(0) +i)(currentCase.position(1) + j)
+
+        val newCase: Case = grid(currentPosition(0) +i)(currentPosition(1) + j)
 
         if(newCase != currentCase){
           aroundCase(nbr) = newCase
@@ -164,7 +167,7 @@ class Grid(line: Int, column: Int) {
 
       for(h: Int <- 0 until grid(l).length){
 
-        text += grid(l)(h).sprite
+        text += grid(l)(h).getSymbol()
 
       }
 

@@ -5,7 +5,19 @@ class Case(x: Int, y: Int) {
 
   private val position: Array[Int] = Array(x, y)
 
-  private var sprite: Char = '*'
+  def getPosition(): Array[Int] = {
+
+    return position
+
+  }
+
+  private var symbol: Char = '*'
+
+  def getSymbol(): Char = {
+
+    return symbol
+
+  }
 
   private var student: Option[Student] = None
 
@@ -45,10 +57,10 @@ class Case(x: Int, y: Int) {
     occuped = true
     if(isStudent){
       student = Some(new Student(position(0), position(1)))
-      sprite = 's'
+      symbol = 's'
     }
     else{
-      sprite = 'p'
+      symbol = 'p'
       prof = Some(new Prof(position(0), position(1)))
     }
 
