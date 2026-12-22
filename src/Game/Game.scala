@@ -17,13 +17,22 @@ object Game extends App {
 
    */
 
-  val window: GameWindow = new GameWindow(200, 200)
+  val window: GameWindow = new GameWindow(1280, 720)
   val inputManager: InputManager = new InputManager(window.getWindow())
 
   var gameOn: Boolean = true
+  var gameInit: Boolean = false
   var gamePause: Boolean = false
 
   while(gameOn){
+
+    if(!gameInit){
+
+      window.Init(newGrid.getSizeOfGrid()._1, newGrid.getSizeOfGrid()._2)
+
+      gameInit = true
+
+    }
 
   }
 

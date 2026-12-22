@@ -23,6 +23,12 @@ class Grid(line: Int, column: Int) {
 
   }
 
+  def getSizeOfGrid(): (Int, Int) ={
+
+    return (grid.length, grid(0).length)
+
+  }
+
 
 
   //Construire les Etudiants
