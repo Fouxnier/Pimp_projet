@@ -91,18 +91,20 @@ class Grid(line: Int, column: Int) {
 
 
   //Construire les profs
-  private val prof: Prof = placeProf()
+  private val prof: Prof = placeProf(Array(0,0))
 
 
-  private def placeProf(): Prof = {
+  private def placeProf(position: Array[Int]): Prof = {
 
-    if(grid(0)(0).getOccupation()){
+    val actualCase: Case = grid(position(0))(position(1))
+
+    if(actualCase.getOccupation()){
       println("ERROR impossible de placer le prof")
     }
 
-    grid(0)(0).setOccupation(false)
+    actualCase.setOccupation(false)
 
-    val hasProf: Option[Prof] = grid(0)(0).getProf()
+    val hasProf: Option[Prof] = actualCase.getProf()
 
     if(hasProf.isEmpty){
 
@@ -143,6 +145,40 @@ class Grid(line: Int, column: Int) {
     }
 
     return aroundCase
+
+  }
+
+  def moveProf(xValue: Int, yValue: Int): Unit = {
+
+    val profPosition: Array[Int] = prof.getPosition()
+
+    //println(s"Prof position: (${profPosition(0)}, ${profPosition(1)})")
+
+    var newCaseForProf: Case = grid(profPosition(0))(profPosition(1))
+    //println(s"New case: (${profPosition(0)+ yValue}, ${profPosition(1)+ xValue})")
+    var currentCaseWithProf: Case = grid(profPosition(0))(profPosition(1))
+    //println(s"current case: (${profPosition(0)}, ${profPosition(1)})")
+
+    try{
+
+      newCaseForProf= grid(profPosition(0) + yValue)(profPosition(1) + xValue)
+
+      if(newCaseForProf.canProfGo()){
+        currentCaseWithProf.freeOccupation()
+        newCaseForProf.setOccupation(false)
+        prof.changePosition(yValue, xValue)
+      }
+
+      //THROW A EXCEPTION SI ON PEUT PAS ALLER ??
+
+
+
+
+    }
+    catch {
+      case e: Exception => println("CANT FIND NEXT CASE"); e.printStackTrace()
+    }
+
 
   }
 

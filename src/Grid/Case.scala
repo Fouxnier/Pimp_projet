@@ -19,6 +19,8 @@ class Case(x: Int, y: Int) {
 
   }
 
+
+  //Occupants
   private var student: Option[Student] = None
 
   def getStudent(): Option[Student] = { //Pourra servir a savoir si c'est un etudiant ou le prof
@@ -43,6 +45,13 @@ class Case(x: Int, y: Int) {
   def getOccupation(): Boolean = {
 
     return occuped
+
+  }
+
+  def freeOccupation(): Unit = {
+
+    occuped = false
+    symbol = '*'
 
   }
 
