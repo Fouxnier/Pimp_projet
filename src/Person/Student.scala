@@ -6,4 +6,10 @@ class Student(x: Int, y: Int) {
 
   private val position: Array[Int] = Array(x, y)
 
+  def getPosition(): Array[Int] = {
+
+    return position
+
+  }
+
 }
