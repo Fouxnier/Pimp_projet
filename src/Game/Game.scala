@@ -28,7 +28,7 @@ object Game extends App {
 
     if(!gameInit){
 
-      window.Init(newGrid.getSizeOfGrid()._1, newGrid.getSizeOfGrid()._2)
+      window.Init(newGrid)
 
       gameInit = true
 

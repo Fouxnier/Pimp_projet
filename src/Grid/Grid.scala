@@ -10,6 +10,8 @@ class Grid(line: Int, column: Int) {
 
   }
 
+
+
   //construire la grid
   private val grid: Array[Array[Case]] = Array.ofDim(line, column)
 
@@ -23,15 +25,24 @@ class Grid(line: Int, column: Int) {
 
   }
 
+
+
+  //Getter
   def getSizeOfGrid(): (Int, Int) ={
 
     return (grid.length, grid(0).length)
 
   }
 
+  def getCase(line: Int, column: Int): Case = {
+
+    return grid(line)(column)
+
+  }
 
 
-  //Construire les Etudiants
+
+  //Students
   private val nbrOfStudent: Int = placeStudent()
 
   private val students: Array[Student] = getListOfStudents()
@@ -90,9 +101,9 @@ class Grid(line: Int, column: Int) {
   }
 
 
-  //Construire les profs
-  private val prof: Prof = placeProf(Array(0,0))
 
+  //Profs
+  private val prof: Prof = placeProf(Array(0,0))
 
   private def placeProf(position: Array[Int]): Prof = {
 
@@ -118,7 +129,7 @@ class Grid(line: Int, column: Int) {
 
 
 
-  //Fonction utile
+  //Usable Functions
   def getAroundACase(currentCase: Case, rayon: Int = 1): Array[Case] = {
 
     val aroundCase: Array[Case] = Array.ofDim(rayon*8)
@@ -181,7 +192,6 @@ class Grid(line: Int, column: Int) {
 
 
   }
-
 
 
 
